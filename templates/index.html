@@ -1,0 +1,100 @@
+<!-- 
+XDEI
+Hugo Silvosa y Sergio Castiñeiras
+Last modified 01/06/2025
+ -->
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Smart Farm Dashboard</title>
+  <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+  <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='site.css')}}" />
+</head>
+
+<body>
+  <h1 style="text-align:center;">Smart Farm Dashboard</h1>
+  <p style="text-align:center; margin-top: -10px;"><strong>Asignatura:</strong> XDEI 2025</p>
+  <p style="text-align:center; margin-top: -10px;"><strong>Autores:</strong> Hugo Silvosa y Sergio Castiñeiras</p>
+  <p style="text-align:center; font-style: italic; color: #555; max-width: 800px; margin: 0 auto 30px auto;">
+    <strong>Reminder:</strong> Para poder conseguir la máxima interpretabilidad de los gráficos, se debe dejar el suficiente tiempo para que se genere un contexto mínimamente realista. Si al iniciar los datos temporales se quedan parados (cargan unos pocos pero a partir de ahí no más) es necesario volver a ejecutar la creación de subscripciones y ejecución de acciones.
+  </p>
+
+
+  {% for i in range(graphs|length) %}
+    <div id="chart{{i}}" class="chart"></div>
+  {% endfor %}
+
+  <!-- MAPA 1: Última ubicación -->
+  <h2>Última ubicación de vacas y cerdos</h2>
+  <div class="map-container">
+    {{ iframe_map1|safe }}
+  </div>
+
+  <!-- MAPA 2: Trayectoria temporal -->
+  <h2>Trayectoria temporal (vacas y cerdos)</h2>
+  <p style="text-align:center; font-size: 0.9em; color: #555; margin-top: -10px;">
+    <em>***Importante: Las líneas muestran el recorrido completo. Los puntos aparecen según la línea de tiempo.</em>
+  </p>
+  <div style="width: 100%; max-width: 1000px; margin: 30px auto;">
+    {{ iframe_map2|safe }}
+  </div>
+
+  <h2 style="text-align:center;">Gráficas Insight</h2>
+
+    <!-- Lista de utilidad de gráficos Insight -->
+  <div style="width: 95%; max-width: 1000px; margin: 30px auto; color: #444;">
+    <h3 style="text-align:center;">Sobre la elección de estos gráficos:</h3>
+    <ul>
+      <li>
+        <strong>Recorrido de los tractores (Mapa 3):</strong> permite observar el desplazamiento geográfico de los tractores durante sus tareas.<br>
+        <em>Visualización elegida:</em> mapa de trayectorias, para poder visualizar el recorrido. 
+      </li>
+      <li>
+        <strong>Media de tiempo de estado de tractores:</strong> permite monitorizar el uso y posibles ineficiencias en el trabajo de campo.<br>
+        <em>Gráfico elegido:</em> gráfico de barras para visualizar fácilmente el estado de cada tractor.
+      </li>
+      <li>
+        <strong>Media de tiempo de estado de los animales:</strong> ayuda a detectar comportamientos anómalos o falta de actividad.<br>
+        <em>Gráfico elegido:</em> gráfico de barras para visualizar fácilmente el estado de cada animal.
+      </li>
+      <li>
+        <strong>Heart Rate:</strong> refleja el nivel de estrés, salud o actividad física de cada animal.<br>
+        <em>Gráfico elegido:</em> boxplot por animal, en lugar de un promedio, para mostrar rangos, outliers y variabilidad real en los latidos.
+      </li>
+      <li>
+        <strong>Nivel de filling:</strong> importante para prever el abastecimiento de los comederos.<br>
+        <em>Gráfico elegido:</em> boxplot por sensor, en lugar de un gráfico de líneas que muestre su evolución, para mostrar rangos, outliers y variabilidad real en comederos.
+      </li>
+
+    </ul>
+
+  </div>
+
+  <!-- MAPA 3: Trayectoria temporal -->
+  <h2>Trayectoria temporal (tractores)</h2>
+  <p style="text-align:center; font-size: 0.9em; color: #555; margin-top: -10px;">
+    <em>***Importante: Las líneas muestran el recorrido completo. Los puntos aparecen según la línea de tiempo.</em>
+  </p>
+  <div style="width: 100%; max-width: 1000px; margin: 30px auto;">
+    {{ iframe_map3|safe }}
+  </div>
+
+  {% for i in range(insights|length) %}
+    <div id="insight{{i}}" class="chart"></div>
+  {% endfor %}
+
+
+  <script type="text/javascript">
+    {% for i in range(graphs|length) %}
+      Plotly.plot("chart{{i}}", {{ graphs[i]|safe }}, {});
+    {% endfor %}
+    {% for i in range(insights|length) %}
+      Plotly.plot("insight{{i}}", {{ insights[i]|safe }}, {});
+    {% endfor %}
+  </script>
+</body>
+
+</html>
